@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hola Mundo — Preview Embebible</title>
+  <meta name="description" content="Página mínima para probar iframes en laptop y teléfono." />
+  <style>
+    :root{
+      --bg: #0b0b0f;
+      --fg: #ffffff;
+      --muted: #aab0b6;
+      --brand: #00bfa6;
+      --card: #12131a;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      color: var(--fg); background: radial-gradient(1200px 400px at 50% -10%, rgba(0,191,166,.12), transparent 60%), var(--bg);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .app{
+      width:min(960px, 92vw);
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px; padding:28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px;
+    }
+    h1{ font-size:clamp(28px, 4vw, 40px); line-height:1.1; margin:0; }
+    p.lead{ margin:.25rem 0 1rem; color:var(--muted) }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(0,191,166,.12); color:#9df3e8;
+      padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px;
+      border:1px solid rgba(0,191,166,.25)
+    }
+
+    /* Blob animado */
+    .stage{
+      position:relative; overflow:hidden; border-radius:18px; height:clamp(220px, 40vh, 420px);
+      background:
+        radial-gradient(120px 160px at 20% 40%, rgba(0,191,166,.14), transparent 60%),
+        linear-gradient(180deg, #0d0e15, #0a0b11);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .blob{
+      --s: 160px;
+      position:absolute; width:var(--s); height:var(--s);
+      background: radial-gradient(circle at 30% 30%, #00e3c7, #009b88);
+      filter: blur(6px);
+      border-radius:40% 60% 60% 40% / 40% 40% 60% 60%;
+      animation: move 9s ease-in-out infinite alternate;
+      box-shadow: 0 0 80px rgba(0,191,166,.35);
+    }
+    .blob:nth-child(2){ --s: 220px; animation-duration:11s; left:60%; top:10%; opacity:.7 }
+    .blob:nth-child(3){ --s: 140px; animation-duration:7.5s; left:20%; top:60%; opacity:.55 }
+
+    @keyframes move{
+      0%   { transform: translate(0,0) rotate(0deg) }
+      100% { transform: translate(120px, 80px) rotate(180deg) }
+    }
+
+    .card{
+      position:absolute; inset:auto 16px 16px auto;
+      background:#0f1017; border:1px solid rgba(255,255,255,.08);
+      padding:14px 16px; border-radius:14px; max-width:min(480px, 80%);
+      box-shadow: 0 16px 48px rgba(0,0,0,.35);
+    }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:10px 14px; border-radius:12px; font-weight:700;
+      background: linear-gradient(135deg, #00bfa6, #00a18c);
+      color:#091015; box-shadow: 0 10px 28px rgba(0,191,166,.3);
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 16px 34px rgba(0,191,166,.36) }
+    .btn:active{ transform: translateY(0) }
+    .ghost{
+      background: transparent; color: var(--fg);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:none;
+    }
+    .counter{ font-weight:800; font-size:14px; padding:8px 12px; border-radius:10px; background:#0c0d14; border:1px solid rgba(255,255,255,.08) }
+    footer{ margin-top:12px; font-size:12px; color:var(--muted) }
+    a { color:#7feee0; text-decoration:none }
+    a:hover{ text-decoration:underline }
+  </style>
+</head>
+<body>
+  <main class="app" role="main" aria-label="Demo embebible">
+    <header>
+      <div>
+        <div class="chip">⚡ Embebible en iframe</div>
+        <h1>Hola Mundo</h1>
+        <p class="lead">Mini app con animación y un contador — ideal para probar <em>iframes</em> en tu portafolio.</p>
+      </div>
+      <button class="btn ghost" id="themeBtn" aria-label="Cambiar tema">🌓 Tema</button>
+    </header>
+
+    <section class="stage" aria-label="Escena animada">
+      <div class="blob"></div>
+      <div class="blob"></div>
+      <div class="blob"></div>
+
+      <div class="card" role="group" aria-label="Acciones">
+        <div class="row">
+          <button class="btn" id="incBtn">Incrementar</button>
+          <span class="counter" id="counter" aria-live="polite">0</span>
+          <button class="btn ghost" id="resetBtn">Reiniciar</button>
+        </div>
+        <footer>Funciona en móvil y escritorio. Sin dependencias.</footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Contador básico
+    const $c = document.getElementById('counter');
+    const $inc = document.getElementById('incBtn');
+    const $reset = document.getElementById('resetBtn');
+    let n = 0;
+    $inc.addEventListener('click', () => { n++; $c.textContent = n; });
+    $reset.addEventListener('click', () => { n = 0; $c.textContent = n; });
+
+    // Tema claro/oscuro (solo para que pruebes responsivo)
+    const $theme = document.getElementById('themeBtn');
+    let dark = true;
+    $theme.addEventListener('click', () => {
+      dark = !dark;
+      document.documentElement.style.setProperty('--bg', dark ? '#0b0b0f' : '#f7f8fa');
+      document.documentElement.style.setProperty('--fg', dark ? '#ffffff' : '#0b0e10');
+      document.documentElement.style.setProperty('--muted', dark ? '#aab0b6' : '#6b7280');
+      document.documentElement.style.setProperty('--card', dark ? '#12131a' : '#ffffff');
+      $theme.textContent = dark ? '🌓 Tema' : '🌗 Tema';
+    });
+  </script>
+</body>
+</html>
